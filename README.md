@@ -8,13 +8,13 @@ The board takes a 12 V input, steps it down to a 3.3 V rail with a TPS5430 buck 
 
 ## Overview
 
-This project covers the hardware design of a compact GPS tracker: schematic capture, component selection, 4-layer PCB layout, and generation of manufacturing files (Gerbers, drill files and placement files).
+This project covers the hardware design of a compact GPS tracker: schematic capture, component selection, 4-layer PCB layout, and generation of manufacturing files.
 
 The schematic was recreated from a reference tutorial video and laid out as my own PCB in KiCad 10 (see [Credits](#credits)).
 
 The board integrates:
 
-- STM32F030C8T6 microcontroller (LQFP-48)
+- STM32F030C8T6 microcontroller
 - SIM808 GSM/GPRS + GPS module
 - 12 V screw-terminal power input with fuse and P-MOSFET in the input path
 - TPS5430 buck converter generating the 3.3 V rail
@@ -31,7 +31,7 @@ The board integrates:
 
 - STM32F030C8Tx microcontroller
 - SIM808 module with GSM and GPS functionality
-- Mini SIM socket (with SMF05CT1G ESD protection array)
+- Mini SIM socket
 - U.FL connectors for external GSM and GPS antennas
 - 12 V input via 5.08 mm screw terminal
 - Fuse and AO3401A P-channel MOSFET in the input path
@@ -58,32 +58,23 @@ The design is divided into functional blocks, matching the sheet layout of the s
 
 ### Power Input
 
-The board is powered through a 2-pin screw terminal (`J1`) with a **+12 V** input. The input path contains a fuse (`F1`) and an AO3401A P-channel MOSFET (`Q1`), followed by a 10 µF input capacitor (`C4`).
+The board is powered through a 2-pin screw terminal with a **+12 V** input. The input path contains a fuse and an AO3401A P-channel MOSFET, followed by a 10 µF input capacitor.
 
 ### Voltage Regulation
 
-A **TPS5430DDA** step-down converter (`U2`) generates the board's **+3.3 V** rail. The block uses a 15 µH inductor (`L1`), a B340 Schottky diode (`D2`), a feedback divider (`R5`, `R6`, `R7`) and bulk capacitance (`C1`, `C9`). A zener diode (`D1`) is also connected across the 3.3 V rail.
+A **TPS5430DDA** step-down converter generates the board's **+3.3 V** rail. The block uses a 15 µH inductor, a B340 Schottky diode, a feedback divider and bulk capacitance. A zener diode is also connected across the 3.3 V rail.
 
 ### STM32 Block
 
-An **STM32F030C8Tx** (`U4`) is the main microcontroller, with a crystal (`Y1`) and its load capacitors, decoupling capacitors, a reset button (`SW2`), a user button (`SW1`), and two user LEDs (`D4`, `D5`).
-
-- `PA9` / `PA10` — UART connection to the SIM808
-- `PB9` — SIM808 power key
-- `PF7` — SIM808 reset
-- `PA2` / `PA3` — UART pins broken out on `J2`
-- `PA4`–`PA7` — SPI1 / GPIO pins broken out on `J2`
-- `PA13` / `PA14` — SWDIO / SWCLK
-- `PB12` / `PB13` — LED outputs
-- `PB11` — user button input
+An **STM32F030C8Tx** is the main microcontroller, with a crystal and its load capacitors, decoupling capacitors, a reset button, a user button, and two user LEDs.
 
 ### SIM808 Block
 
-The **SIM808** module (`U1`) provides GSM/GPRS connectivity and a GPS receiver. It is supplied from the board's 3.3 V rail and connected to the STM32 over UART, with reset and power-key control lines. GSM and GPS antennas connect through two **U.FL** connectors (`GSM1`, `GPS1`).
+The **SIM808** module  provides GSM/GPRS connectivity and a GPS receiver. It is supplied from the board's 3.3 V rail and connected to the STM32 over UART, with reset and power-key control lines. GSM and GPS antennas connect through two **U.FL** connectors.
 
 ### SIM Socket
 
-A Mini SIM socket (`J3`, part no. 693010020611) connects to the SIM808's SIM interface. An **SMF05CT1G** ESD protection array (`U3`) is placed on the SIM lines.
+A Mini SIM socket connects to the SIM808's SIM interface. An **SMF05CT1G** ESD protection array is placed on the SIM lines.
 
 ### Connector Pins
 
